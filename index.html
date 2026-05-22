@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home Screen</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{
+    width:100%;min-height:100vh;
+    font-family:'Inter',sans-serif;
+    background:radial-gradient(ellipse at 40% 30%, #c4a882 0%, #a07850 50%, #704a28 100%);
+    display:flex;align-items:flex-start;justify-content:center;
+    padding:0;
+  }
+  .screen{
+    width:100%;max-width:430px;min-height:100vh;
+    display:flex;flex-direction:column;
+    padding:0 0 16px;
+    position:relative;
+  }
+  .statusbar{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:14px 28px 6px;color:#fff;font-size:15px;font-weight:700;
+    flex-shrink:0;
+  }
+  .status-right{display:flex;gap:6px;align-items:center;}
+  .app-grid{
+    padding:18px 18px 0;
+    display:grid;grid-template-columns:repeat(4,1fr);
+    gap:20px 8px;flex:1;
+  }
+  .app{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;}
+  .app:active .icon{transform:scale(0.93);}
+  .icon{
+    width:66px;height:66px;border-radius:15px;
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;flex-shrink:0;position:relative;
+    transition:transform 0.12s;
+  }
+  .folder{
+    background:rgba(180,160,130,0.42);
+    display:grid;grid-template-columns:repeat(3,1fr);
+    gap:2px;padding:6px;border-radius:15px;
+  }
+  .fa{width:17px;height:17px;border-radius:4px;}
+  .app-name{
+    font-size:11px;color:#fff;text-align:center;font-weight:500;
+    text-shadow:0 1px 4px rgba(0,0,0,0.55);
+    white-space:nowrap;overflow:hidden;width:70px;text-overflow:ellipsis;
+  }
+  .badge{
+    position:absolute;top:-5px;right:-5px;
+    background:#e30f2d;color:#fff;font-size:10px;font-weight:800;
+    border-radius:10px;padding:1px 5px;min-width:19px;text-align:center;
+    border:2px solid rgba(100,80,50,0.0);z-index:2;
+  }
+  .spacer{flex:1;}
+  .page-dots{display:flex;gap:7px;justify-content:center;padding:10px 0 6px;}
+  .dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.38);}
+  .dot.on{background:#fff;width:8px;height:8px;}
+  .searchbar{
+    margin:4px 20px 8px;
+    background:rgba(200,180,150,0.32);
+    border-radius:14px;padding:9px 16px;
+    display:flex;align-items:center;gap:9px;
+    color:rgba(255,255,255,0.72);font-size:14px;font-weight:500;
+  }
+  .dock{
+    margin:0 14px 6px;
+    background:rgba(200,180,150,0.32);
+    border-radius:24px;padding:11px 16px;
+    display:flex;justify-content:space-around;align-items:center;
+  }
+</style>
+</head>
+<body>
+<div class="screen">
+
+  <!-- Status bar -->
+  <div class="statusbar">
+    <span id="clk">14:36</span>
+    <div class="status-right">
+      <svg width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="4" width="3" height="8" rx="1" fill="#fff"/><rect x="4.5" y="2.5" width="3" height="9.5" rx="1" fill="#fff"/><rect x="9" y="1" width="3" height="11" rx="1" fill="#fff"/><rect x="13.5" y="0" width="3" height="12" rx="1" fill="#fff" opacity="0.3"/></svg>
+      <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.5C10.5 2.5 12.7 3.5 14.2 5.2L15.5 3.8C13.6 1.7 11 .5 8 .5S2.4 1.7.5 3.8L1.8 5.2C3.3 3.5 5.5 2.5 8 2.5z" fill="#fff"/><path d="M8 5.5c1.5 0 2.9.6 3.9 1.7L13.2 5.8C11.9 4.4 10 3.5 8 3.5s-3.9.9-5.2 2.3L4.1 7.2C5.1 6.1 6.5 5.5 8 5.5z" fill="#fff"/><circle cx="8" cy="10" r="1.5" fill="#fff"/></svg>
+      <svg width="26" height="13" viewBox="0 0 26 13"><rect x="0" y="1.5" width="22" height="10" rx="3" stroke="#fff" stroke-width="1" fill="none" opacity="0.5"/><rect x="1.5" y="3" width="16" height="7" rx="1.5" fill="#fff"/><rect x="23" y="4" width="2.5" height="5" rx="1.2" fill="#fff" opacity="0.5"/></svg>
+    </div>
+  </div>
+
+  <!-- App grid -->
+  <div class="app-grid">
+
+    <!-- Row 1 -->
+    <div class="app">
+      <div class="icon" style="background:#3b8de8;">
+        <svg width="38" height="38" viewBox="0 0 38 38"><rect x="7" y="9" width="24" height="20" rx="3" fill="none" stroke="#fff" stroke-width="2.5"/><line x1="7" y1="15" x2="31" y2="15" stroke="#fff" stroke-width="2"/><rect x="11" y="20" width="7" height="5" rx="1" fill="#fff"/></svg>
+      </div>
+      <span class="app-name">Files</span>
+    </div>
+
+    <div class="app" style="position:relative;">
+      <div class="icon folder" style="position:relative;">
+        <div class="fa" style="background:#000;"></div><div class="fa" style="background:#1877f2;"></div><div class="fa" style="background:#000;"></div>
+        <div class="fa" style="background:#25d366;"></div><div class="fa" style="background:#ff0050;"></div><div class="fa" style="background:#e1306c;"></div>
+        <div class="fa" style="background:#ff6900;"></div><div class="fa" style="background:#a855f7;"></div><div class="fa" style="background:#1da1f2;"></div>
+        <div class="badge">122</div>
+      </div>
+      <span class="app-name">Social</span>
+    </div>
+
+    <div class="app">
+      <div class="icon folder">
+        <div class="fa" style="background:#4caf50;"></div><div class="fa" style="background:#2196f3;"></div><div class="fa" style="background:#ff5722;"></div>
+        <div class="fa" style="background:#9c27b0;"></div><div class="fa" style="background:#607d8b;"></div><div class="fa" style="background:#00bcd4;"></div>
+        <div class="fa" style="background:#ff9800;"></div><div class="fa" style="background:#e91e63;"></div><div class="fa" style="background:#3f51b5;"></div>
+      </div>
+      <span class="app-name">Work</span>
+    </div>
+
+    <div class="app">
+      <div class="icon folder">
+        <div class="fa" style="background:#1a8754;"></div><div class="fa" style="background:#ff6900;"></div><div class="fa" style="background:#e30f2d;"></div>
+        <div class="fa" style="background:#c62828;"></div><div class="fa" style="background:#1565c0;"></div><div class="fa" style="background:#6a1b9a;"></div>
+        <div class="fa" style="background:#2e7d32;"></div><div class="fa" style="background:#f9a825;"></div><div class="fa" style="background:#00838f;"></div>
+      </div>
+      <span class="app-name">Finance</span>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="app" style="position:relative;">
+      <div class="icon folder" style="position:relative;">
+        <div class="fa" style="background:#e30f2d;"></div><div class="fa" style="background:#ff6900;"></div><div class="fa" style="background:#1565c0;"></div>
+        <div class="fa" style="background:#2e7d32;"></div><div class="fa" style="background:#6a1b9a;"></div><div class="fa" style="background:#0097a7;"></div>
+        <div class="fa" style="background:#ff1744;"></div><div class="fa" style="background:#795548;"></div><div class="fa" style="background:#546e7a;"></div>
+        <div class="badge">118</div>
+      </div>
+      <span class="app-name">Media</span>
+    </div>
+
+    <div class="app" style="position:relative;">
+      <div class="icon folder" style="position:relative;">
+        <div class="fa" style="background:#ffd600;"></div><div class="fa" style="background:#2979ff;"></div><div class="fa" style="background:#00c853;"></div>
+        <div class="fa" style="background:#ff6d00;"></div><div class="fa" style="background:#d500f9;"></div><div class="fa" style="background:#00b0ff;"></div>
+        <div class="fa" style="background:#ff1744;"></div><div class="fa" style="background:#76ff03;"></div><div class="fa" style="background:#ff4081;"></div>
+        <div class="badge">15</div>
+      </div>
+      <span class="app-name">Travel</span>
+    </div>
+
+    <div class="app" style="position:relative;">
+      <div class="icon" style="background:#ff0000;">
+        <svg width="38" height="38" viewBox="0 0 38 38"><polygon points="14,10 30,19 14,28" fill="#fff"/></svg>
+      </div>
+      <div class="badge" style="position:absolute;top:0;right:2px;">77</div>
+      <span class="app-name">YouTube</span>
+    </div>
+
+    <div class="app">
+      <div class="icon" style="background:#fff;">
+        <svg width="40" height="32" viewBox="0 0 40 32">
+          <path d="M2 2l18 16L38 2" stroke="#4285f4" stroke-width="2.5" fill="none"/>
+          <path d="M2 2h36v26a2 2 0 01-2 2H4a2 2 0 01-2-2V2z" fill="none" stroke="#ddd" stroke-width="1.5"/>
+          <path d="M2 2l18 16L38 2z" fill="#ea4335"/>
+          <path d="M2 2h18L2 18z" fill="#fbbc04"/>
+          <path d="M38 2H20l18 16z" fill="#34a853"/>
+        </svg>
+      </div>
+      <span class="app-name">Gmail</span>
+    </div>
+
+    <!-- Row 3 -->
+    <div class="app">
+      <div class="icon" style="background:#fff;">
+        <div style="width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#fc3c44,#ff6b81);display:flex;align-items:center;justify-content:center;">
+          <div style="width:18px;height:18px;border-radius:50%;background:#fff;"></div>
+        </div>
+      </div>
+      <span class="app-name">Music</span>
+    </div>
+
+    <div class="app">
+      <div class="icon" style="background:linear-gradient(160deg,#6c2dd6,#9b42e8);">
+        <svg width="40" height="40" viewBox="0 0 40 40">
+          <ellipse cx="20" cy="20" rx="15" ry="15" fill="none" stroke="#fff" stroke-width="2.5"/>
+          <path d="M13 20c0-3.9 3.1-7 7-7s7 3.1 7 7-3.1 7-7 7" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <circle cx="20" cy="20" r="3" fill="#fff"/>
+        </svg>
+      </div>
+      <span class="app-name">Viber</span>
+    </div>
+
+    <div class="app">
+      <div class="icon" style="background:#2ca5e0;">
+        <svg width="40" height="40" viewBox="0 0 40 40">
+          <path d="M20 7C12.3 7 6 12.8 6 20c0 3.5 1.5 6.7 4 9L7 34l5.5-1.7C14.4 33.4 17.1 34 20 34c7.7 0 14-5.8 14-13S27.7 7 20 7z" fill="#fff"/>
+          <path d="M14 18.5h12M14 23h8" stroke="#2ca5e0" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="app-name">Telegram</span>
+    </div>
+
+    <div class="app">
+      <div class="icon" style="background:#000;">
+        <svg width="40" height="40" viewBox="0 0 40 40">
+          <circle cx="20" cy="20" r="14" fill="none" stroke="#fff" stroke-width="2.5"/>
+          <path d="M14.5 17c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5v6c0 3-2.5 5.5-5.5 5.5s-5.5-2.5-5.5-5.5v-6z" fill="#fff"/>
+          <line x1="12" y1="23" x2="28" y2="23" stroke="#000" stroke-width="2.5"/>
+        </svg>
+      </div>
+      <span class="app-name">Threads</span>
+    </div>
+
+    <!-- Row 4: NGL + NGL Reader -->
+    <div class="app">
+      <div class="icon" style="overflow:hidden;">
+        <svg width="66" height="66" viewBox="0 0 66 66">
+          <defs>
+            <linearGradient id="ng" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FF6B1A"/>
+              <stop offset="100%" stop-color="#FF1F6E"/>
+            </linearGradient>
+          </defs>
+          <rect width="66" height="66" fill="url(#ng)"/>
+          <text x="33" y="45" text-anchor="middle" font-family="Arial Black,Impact,sans-serif" font-size="26" font-weight="900" fill="#fff" letter-spacing="-1">NGL</text>
+        </svg>
+      </div>
+      <span class="app-name">NGL</span>
+    </div>
+
+    <div class="app">
+      <div class="icon" style="overflow:hidden;">
+        <svg width="66" height="66" viewBox="0 0 66 66">
+          <defs>
+            <linearGradient id="rd" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1c1c1c"/>
+              <stop offset="100%" stop-color="#0a0a0a"/>
+            </linearGradient>
+            <linearGradient id="lens" x1="15%" y1="15%" x2="85%" y2="85%">
+              <stop offset="0%" stop-color="#383838"/>
+              <stop offset="100%" stop-color="#111"/>
+            </linearGradient>
+          </defs>
+          <rect width="66" height="66" fill="url(#rd)"/>
+          <!-- magnifying glass circle -->
+          <circle cx="28" cy="28" r="15" fill="url(#lens)" stroke="#3a3a3a" stroke-width="2.5"/>
+          <!-- subtle inner ring -->
+          <circle cx="28" cy="28" r="11" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+          <!-- NGL text inside lens -->
+          <text x="28" y="33" text-anchor="middle" font-family="Arial Black,Impact,sans-serif" font-size="10" font-weight="900" fill="#e0e0e0" letter-spacing="0.8">NGL</text>
+          <!-- glare highlight -->
+          <ellipse cx="22" cy="22" rx="5" ry="3" fill="rgba(255,255,255,0.08)" transform="rotate(-35 22 22)"/>
+          <!-- handle -->
+          <line x1="39" y1="39" x2="54" y2="54" stroke="#2e2e2e" stroke-width="6" stroke-linecap="round"/>
+          <line x1="39" y1="39" x2="54" y2="54" stroke="#707070" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="app-name">NGL Reader</span>
+    </div>
+
+    <!-- two empty slots -->
+    <div class="app"></div>
+    <div class="app"></div>
+
+  </div>
+
+  <div class="spacer"></div>
+
+  <!-- Page dots -->
+  <div class="page-dots">
+    <div class="dot on"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+
+  <!-- Search bar -->
+  <div class="searchbar">
+    <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><circle cx="6" cy="6" r="4.5" stroke="rgba(255,255,255,0.65)" stroke-width="1.5"/><line x1="9.5" y1="9.5" x2="13.5" y2="13.5" stroke="rgba(255,255,255,0.65)" stroke-width="1.5" stroke-linecap="round"/></svg>
+    Search
+  </div>
+
+  <!-- Dock -->
+  <div class="dock">
+
+    <div class="app" style="gap:0;">
+      <div class="icon" style="width:62px;height:62px;background:linear-gradient(150deg,#4cd964,#27ae60);border-radius:15px;">
+        <svg width="34" height="34" viewBox="0 0 34 34"><path d="M17 3C9.3 3 3 9 3 16.2c0 3.9 1.8 7.4 4.7 9.8L5.5 30l4-1.3C11.3 29.5 14 30.2 17 30.2c7.7 0 14-6 14-12.2S24.7 3 17 3z" fill="#fff"/></svg>
+      </div>
+    </div>
+
+    <div class="app" style="gap:0;">
+      <div class="icon" style="width:62px;height:62px;border-radius:15px;overflow:hidden;">
+        <svg width="62" height="62" viewBox="0 0 62 62">
+          <defs>
+            <radialGradient id="ig" cx="28%" cy="100%" r="130%">
+              <stop offset="0%" stop-color="#ffd600"/>
+              <stop offset="28%" stop-color="#ff6b00"/>
+              <stop offset="55%" stop-color="#e1306c"/>
+              <stop offset="80%" stop-color="#c13584"/>
+              <stop offset="100%" stop-color="#833ab4"/>
+            </radialGradient>
+            <radialGradient id="ig2" cx="8%" cy="100%" r="75%">
+              <stop offset="0%" stop-color="#4fc3f7" stop-opacity="0.75"/>
+              <stop offset="100%" stop-color="#4fc3f7" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="62" height="62" fill="url(#ig)"/>
+          <rect width="62" height="62" fill="url(#ig2)"/>
+          <rect x="14" y="14" width="34" height="34" rx="10" fill="none" stroke="#fff" stroke-width="3"/>
+          <circle cx="31" cy="31" r="9" fill="none" stroke="#fff" stroke-width="2.5"/>
+          <circle cx="42" cy="20" r="2.8" fill="#fff"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="app" style="gap:0;">
+      <div class="icon" style="width:62px;height:62px;background:#fff;border-radius:15px;border:1px solid #e8e8e8;">
+        <svg width="36" height="36" viewBox="0 0 36 36">
+          <text x="18" y="28" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" font-weight="900" fill="#4285f4">G</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="app" style="gap:0;">
+      <div class="icon" style="width:62px;height:62px;background:linear-gradient(145deg,#1c1c1e,#2a2a2c);border-radius:15px;border:1px solid #333;">
+        <svg width="34" height="34" viewBox="0 0 34 34">
+          <circle cx="17" cy="17" r="11" fill="none" stroke="#c8c8c8" stroke-width="2"/>
+          <circle cx="17" cy="17" r="4.5" fill="#c8c8c8"/>
+          <circle cx="24" cy="10" r="2.5" fill="#c8c8c8"/>
+        </svg>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- home indicator -->
+  <div style="width:120px;height:5px;background:rgba(255,255,255,0.5);border-radius:3px;margin:4px auto 8px;"></div>
+
+</div>
+
+<script>
+  function tick(){
+    const n=new Date();
+    document.getElementById('clk').textContent=n.getHours()+':'+(n.getMinutes()<10?'0':'')+n.getMinutes();
+  }
+  tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
